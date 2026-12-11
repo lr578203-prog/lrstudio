@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loja online · Modelo LR Studio</title>
+<meta name="claude:search" content="Modelos de loja online da LR Studio para moda masculina, moda feminina, tênis, cosméticos e acessórios eletrônicos. O cliente busca, filtra, escolhe tamanho ou cor, monta a sacola e finaliza no WhatsApp com desconto no Pix.">
+<style>
+/* VOICE: e-commerce grande, claro e objetivo
+   IDEA: vitrine com etiqueta de preço e troca de cor ao vivo
+   PICTURE: banner da coleção e grade de produtos com ilustração que muda de cor
+   COLOUR/TYPE: por tema (5 temas)
+   LAYOUT: aviso, cabeçalho com busca, banner, vantagens, filtros, grade, sacola lateral */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb),system-ui,sans-serif;padding-bottom:90px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+.note{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:9px 12px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:18px;height:68px}
+.lg{font:700 22px var(--fd);letter-spacing:-.01em;white-space:nowrap}.lg span{color:var(--acc)}
+.sr{flex:1;max-width:420px;margin-left:auto}.sr input{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 18px;font:16px var(--fb)}
+.bg{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}.bg svg{width:22px;height:22px}
+.bg i{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:99px;background:var(--acc);color:var(--onacc);font:700 12px/20px var(--fb);font-style:normal;text-align:center;padding:0 5px}
+@media(max-width:640px){.sr{display:none}.bg{margin-left:auto}}
+.ban{margin-top:18px;border-radius:24px;overflow:hidden;position:relative;min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;background:linear-gradient(135deg,var(--b1),var(--b2));color:var(--bt)}
+.ban.ph{display:flex;align-items:flex-end;background:#111 var(--img) 70% center/cover;color:#fff}.ban.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1))}
+.ban .tx{position:relative;padding:clamp(22px,4vw,48px)}
+.ban small{font-weight:700;opacity:.85}.ban h1{font:700 clamp(34px,5.6vw,62px)/1 var(--fd);margin:8px 0 18px;letter-spacing:-.02em;max-width:12ch}
+.ban a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:700;text-decoration:none}
+.ban .ar{display:flex;justify-content:center;gap:0;padding:20px}.ban .ar span{width:42%;animation:fl 5s ease-in-out infinite}.ban .ar span:nth-child(2){animation-delay:-2s;margin-top:40px}
+@keyframes fl{50%{transform:translateY(-12px) rotate(4deg)}}
+@media(max-width:700px){.ban{grid-template-columns:1fr}.ban .ar{order:-1;padding-bottom:0}.ban .ar span{width:34%}}
+.demo{color:var(--mute);font-size:12.5px;margin:10px 0 0}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 6px}.perks div{background:var(--soft);border-radius:14px;padding:14px;font-size:14px}.perks b{display:block}
+@media(max-width:640px){.perks{grid-template-columns:1fr}}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.fl button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px var(--fb);cursor:pointer}.fl button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;margin-top:14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p{display:grid;gap:8px;align-content:start}
+.ph{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.ph svg{width:78%;transition:transform .8s}.p:hover .ph img,.p:hover .ph svg{transform:scale(1.05)}
+.off{position:absolute;left:10px;top:10px;background:var(--acc);color:var(--onacc);font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}
+.p h3{margin:0;font-size:15px;font-weight:700}
+.pr{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.pr s{color:var(--mute);font-size:13px}.pr b{font-size:17px}
+.pix{font-size:12.5px;color:#13804a;font-weight:700}
+.vr{display:flex;gap:6px;flex-wrap:wrap}
+.vr button{min-width:38px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px var(--fb);cursor:pointer}
+.vr button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vr button.sw{width:38px;border-radius:50%;padding:0}.vr button.sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.add{min-height:46px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font:700 14px var(--fb);cursor:pointer}.add.ok{background:#13804a;color:#fff}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0;text-align:center}
+.dr{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end}.dr[hidden]{display:none}
+.dr aside{width:min(430px,100%);height:100%;background:var(--bg);display:flex;flex-direction:column;padding:20px}
+.dr h2{margin:0 0 12px;font:700 22px var(--fd);display:flex;justify-content:space-between;align-items:center}
+.dr h2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.ls{flex:1;overflow:auto;display:grid;gap:12px;align-content:start}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.li .m{width:64px;height:80px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center}.li .m img{width:100%;height:100%;object-fit:cover}.li .m svg{width:90%}
+.li small{color:var(--mute)}.li button{border:0;background:none;color:var(--mute);font:700 13px var(--fb);cursor:pointer;min-height:44px}
+.sum{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:15px}.sum div{display:flex;justify-content:space-between}.sum .t{font-size:20px;font-weight:800}
+.sum input,.sum select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px var(--fb)}
+.sum .go{min-height:52px;border-radius:14px;border:0;background:#25d366;color:#04210f;font:800 16px var(--fb);cursor:pointer}
+.err{color:#d23b2b;font-size:13px}
+</style>
+</head>
+<body>
+<div class="note" id="note"></div>
+<header><div class="w"><div class="lg" id="lg"></div><div class="sr"><input id="q" type="search" placeholder="Buscar produtos" aria-label="Buscar produtos"></div><button class="bg" id="openBag" type="button" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><i id="cnt">0</i></button></div></header>
+<main class="w">
+  <section class="ban" id="ban"><div class="tx"><small id="bk"></small><h1 id="bh"></h1><a href="#loja">Ver produtos</a></div><div class="ar" id="bar" aria-hidden="true"></div></section>
+  <p class="demo">Loja fictícia, criada para demonstração da LR Studio.</p>
+  <div class="perks"><div><b>Pedido no WhatsApp</b>Você escolhe e a loja confirma na hora</div><div><b>Troca fácil</b>Até 7 dias após receber</div><div><b>Entrega ou retirada</b>Receba em casa ou retire na loja</div></div>
+  <div class="fl" id="fl"></div>
+  <div class="grid" id="loja"></div>
+</main>
+<div class="dr" id="dr" hidden><aside role="dialog" aria-modal="true" aria-labelledby="sT"><h2 id="sT">Sua sacola <button type="button" id="closeBag" aria-label="Fechar">×</button></h2><div class="ls" id="ls"></div>
+ <form class="sum" id="sum" novalidate><div><span>Subtotal</span><span id="sub"></span></div><div><span>Desconto Pix (5%)</span><span id="desc"></span></div><div><span>Entrega</span><span id="fr"></span></div><div class="t"><span>Total</span><span id="tot"></span></div><input id="nome" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome"><select id="pag" aria-label="Pagamento"><option>Pix</option><option>Cartão (link de pagamento)</option></select><span class="err" id="err"></span><button class="go" type="submit">Finalizar pelo WhatsApp</button></form></aside></div>
+<script>
+var SZ=['P','M','G','GG'],TN=['37','38','39','40','41','42'];
+var T={
+ urbano:{n:'URBANO',n2:'.OUTLET',seg:'Moda masculina',f:['Archivo','Archivo'],c:{bg:'#ffffff',soft:'#f5f3ef',ink:'#141414',mute:'#6b6b6b',acc:'#ef5a1e',on:'#fff'},img:'outlet-hero.webp',note:'Frete grátis na cidade acima de R$ 299 · 5% de desconto no Pix',bk:'Coleção de verão',bh:'Marca boa. Preço de outlet.',cats:['Camisetas','Jeans','Promoções'],
+  p:[['Kit 3 camisetas básicas','Camisetas',119.9,179.9,'@camisetas.webp|center',SZ],['Camiseta premium algodão','Camisetas',59.9,79.9,'@camisetas.webp|20% center',SZ],['Calça jeans slim','Jeans',149.9,219.9,'@jeans.webp|center',['38','40','42','44']],['Calça jeans reta','Jeans',139.9,0,'@jeans.webp|80% center',['38','40','42','44']],['Look completo verão','Promoções',199.9,289.9,'@outlet-hero.webp|70% center',['P','M','G']],['Combo camiseta + bermuda','Promoções',129.9,169.9,'@promo.webp|center',SZ],['Camisa xadrez','Camisetas',89.9,0,'@loja.webp|30% center',SZ],['Jaqueta jeans','Jeans',229.9,299.9,'@jeans.webp|10% 30%',['M','G','GG']]]},
+ flor:{n:'Maison',n2:' Flor',seg:'Moda feminina',f:['DM Serif Display','DM Sans'],c:{bg:'#fffaf8',soft:'#f6ebe7',ink:'#2b1a1f',mute:'#826a70',acc:'#a8324f',on:'#fff',b1:'#f3d6d2',b2:'#c98a92',bt:'#2b1a1f'},note:'Frete grátis acima de R$ 250 · 5% off no Pix · Troca fácil',bk:'Nova coleção · Verão',bh:'Peças que vestem você.',art:['dress','bag'],cats:['Vestidos','Bolsas','Calçados'],
+  p:[['Vestido midi floral','Vestidos',189.9,239.9,'dress',[['Vinho','#a8324f'],['Rosa','#e8a0b4'],['Verde','#6f8f63']]],['Vestido longo festa','Vestidos',289.9,0,'dress',[['Preto','#1d1d1f'],['Azul','#3b5584'],['Dourado','#c9a14a']]],['Bolsa estruturada','Bolsas',199.9,259.9,'bag',[['Caramelo','#c99a6b'],['Preta','#2b2b2b'],['Off-white','#efe7dc']]],['Bolsa mini','Bolsas',149.9,0,'bag',[['Rosa','#e8a0b4'],['Verde','#7aa38a']]],['Scarpin salto fino','Calçados',179.9,219.9,'heel',[['Nude','#d9b39a'],['Preto','#141414'],['Vermelho','#b3203d']]],['Sandália de festa','Calçados',159.9,0,'heel',[['Dourada','#c9a14a'],['Prata','#b9bcc4']]]]},
+ passo:{n:'PASSO',n2:'CERTO',seg:'Tênis e sneakers',f:['Bebas Neue','Inter'],c:{bg:'#0d0d0f',soft:'#18181c',ink:'#f5f5f5',mute:'#9a9aa2',acc:'#c6ff3d',on:'#111',b1:'#1b1b20',b2:'#2a3a12',bt:'#f5f5f5'},note:'Até 6x sem juros · Envio para todo o Brasil · Troca grátis',bk:'Drop da semana',bh:'Seu próximo par está aqui.',art:['sneaker','sneaker'],artC:[['#c6ff3d','#111','#fff'],['#f5f5f5','#111','#ef5a1e']],cats:['Casual','Corrida','Basquete'],
+  p:[['Street Runner','Corrida',349.9,429.9,'sneaker',[['Branco','#f3f3f3'],['Preto','#2b2b2b'],['Limão','#c6ff3d']],TN],['Classic Low','Casual',279.9,0,'sneaker',[['Off-white','#efe7dc'],['Azul','#3b5584']],TN],['Court High','Basquete',459.9,529.9,'sneaker',[['Vermelho','#d62828'],['Preto','#1b1b1b']],TN],['Air Light','Corrida',399.9,0,'sneaker',[['Cinza','#9aa3ad'],['Laranja','#ef5a1e']],TN],['Skate Pro','Casual',259.9,299.9,'sneaker',[['Bege','#d9c3a0'],['Verde','#4f6f52']],TN],['Slip-on Basic','Casual',189.9,0,'sneaker',[['Preto','#222'],['Branco','#f3f3f3']],TN]]},
+ bella:{n:'Bella',n2:' Pele',seg:'Cosméticos e beleza',f:['Cormorant Garamond','Jost'],c:{bg:'#fbf7f4',soft:'#f3e9e4',ink:'#3a2a2a',mute:'#8c7670',acc:'#b76e79',on:'#fff',b1:'#f5e1dc',b2:'#e6c3b9',bt:'#3a2a2a'},note:'Amostra grátis em todo pedido · 5% off no Pix',bk:'Rotina de cuidados',bh:'Sua pele, seu ritual.',art:['perfume','lipstick'],cats:['Maquiagem','Perfumes','Skincare'],
+  p:[['Batom matte','Maquiagem',49.9,0,'lipstick',[['Vermelho','#b3203d'],['Nude','#c98a7a'],['Vinho','#6e2338']]],['Batom cremoso','Maquiagem',44.9,54.9,'lipstick',[['Rosa','#e07a95'],['Coral','#f08a5d']]],['Perfume floral 100 ml','Perfumes',189.9,229.9,'perfume',[['Rosé','#f4c9c2'],['Âmbar','#e9b872']]],['Body splash','Perfumes',69.9,0,'perfume',[['Lavanda','#c9b6e4'],['Pêssego','#f6c3a5']]],['Creme hidratante','Skincare',79.9,0,'cream',[['Clássico','#f7e7df']]],['Máscara facial','Skincare',59.9,74.9,'cream',[['Argila verde','#b9d3b0'],['Rosa','#f2cfd6']]]]},
+ conecta:{n:'conecta',n2:'+',seg:'Acessórios e eletrônicos',f:['Space Grotesk','Inter'],c:{bg:'#f4f7fb',soft:'#e8eef6',ink:'#0f1a2a',mute:'#5d6b7e',acc:'#1f5eff',on:'#fff',b1:'#0f1a2a',b2:'#1f3b7a',bt:'#ffffff'},note:'Garantia de 90 dias · Envio em 24h · 10% off no Pix acima de R$ 200',bk:'Tecnologia no dia a dia',bh:'Conectado do seu jeito.',art:['headphones','watch'],artC:[['#22d3ee','#e8eef6'],['#d4af6a','#e8eef6']],cats:['Áudio','Relógios','Celular'],
+  p:[['Fone bluetooth','Áudio',149.9,199.9,'headphones',[['Ciano','#22d3ee'],['Preto','#2b2b2b'],['Branco','#e6e6e6']]],['Caixa de som portátil','Áudio',189.9,0,'speaker',[['Azul','#1f5eff'],['Vermelho','#d62828']]],['Smartwatch','Relógios',249.9,329.9,'watch',[['Dourado','#d4af6a'],['Prata','#b9bcc4'],['Preto','#2b2b2b']]],['Relógio esportivo','Relógios',199.9,0,'watch',[['Verde','#4caf50'],['Laranja','#ef5a1e']]],['Capinha premium','Celular',49.9,69.9,'phone',[['Roxo','#7c4dff'],['Verde','#2fbf71'],['Rosa','#ec6aa0']]],['Carregador rápido','Celular',79.9,0,'phone',[['Branco','#e6e6e6']]]]}
+};
+var id=(location.hash.slice(1)||'urbano').replace(/-?preview$/,'');var t=T[id]||T.urbano;
+document.body.dataset.modelo='Loja · '+t.seg;
+var c=t.c,r=document.documentElement.style;[['bg',c.bg],['soft',c.soft],['ink',c.ink],['mute',c.mute],['acc',c.acc],['onacc',c.on],['b1',c.b1||'#111'],['b2',c.b2||'#333'],['bt',c.bt||'#fff'],['line',c.bg==='#0d0d0f'?'rgba(255,255,255,.12)':'rgba(0,0,0,.1)'],['fd',"'"+t.f[0]+"'"],['fb',"'"+t.f[1]+"'"]].forEach(function(p){r.setProperty('--'+p[0],p[1]);});
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+t.f.map(function(f){return f.replace(/ /g,'+')+':wght@400;500;700';}).join('&family=')+'&display=swap';document.head.appendChild(lk);
+document.title=t.n+t.n2+' · Loja online';
+</script>
+<script src="../config.js"></script>
+<script src="art.js"></script>
+<script src="demo.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s),brl=LR.brl;
+$('note').textContent=t.note;$('lg').innerHTML=t.n+'<span>'+t.n2+'</span>';$('bk').textContent=t.bk;$('bh').textContent=t.bh;
+if(t.img){$('ban').classList.add('ph');$('ban').style.setProperty('--img','url(../media/'+t.img+')');}else $('bar').innerHTML=t.art.map((a,i)=>'<span>'+ART(a,(t.artC&&t.artC[i])||[t.p.find(p=>p[4]===a)[5][0][1],'#2b2b2b',c.acc])+'</span>').join('');
+const P=t.p.map((x,i)=>({id:i,n:x[0],c:x[1],p:x[2],de:x[3],m:x[4],v:x[5],tm:x[6]}));const cats=['Tudo'].concat(t.cats);let cat='Tudo',bag=[];const sel={};
+P.forEach(p=>{sel[p.id]={v:Array.isArray(p.v[0])?0:null,t:null};});
+function img(p,k){const s=sel[p.id];if(p.m[0]==='@'){const a=p.m.slice(1).split('|');return `<img src="../media/${a[0]}" style="object-position:${a[1]}" alt="${p.n}" loading="lazy">`;}const col=Array.isArray(p.v[0])?p.v[k==null?s.v:k][1]:c.acc;return ART(p.m,[col,'#2b2b2b',c.acc]);}
+$('fl').innerHTML=cats.map((x,i)=>`<button type="button" class="${i?'':'on'}">${x}</button>`).join('');
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;[...$('fl').children].forEach(x=>x.classList.toggle('on',x===b));draw();};$('q').oninput=draw;
+function vr(p){const s=sel[p.id];let h='';if(Array.isArray(p.v[0]))h+=`<div class="vr" aria-label="Cor">${p.v.map((v,i)=>`<button type="button" class="sw ${s.v===i?'on':''}" data-k="v" data-i="${i}" style="background:${v[1]}" aria-label="${v[0]}" title="${v[0]}"></button>`).join('')}</div>`;
+ const sz=Array.isArray(p.v[0])?p.tm:p.v;if(sz)h+=`<div class="vr" aria-label="Tamanho">${sz.map(x=>`<button type="button" class="${s.t===x?'on':''}" data-k="t" data-i="${x}">${x}</button>`).join('')}</div>`;return h;}
+function draw(){const q=$('q').value.trim().toLowerCase();const L=P.filter(p=>(cat==='Tudo'||p.c===cat)&&p.n.toLowerCase().includes(q));
+ $('loja').innerHTML=L.length?L.map(p=>`<article class="p" data-id="${p.id}"><div class="ph">${img(p)}${p.de?`<span class="off">-${Math.round((1-p.p/p.de)*100)}%</span>`:''}</div><h3>${p.n}</h3><div class="pr">${p.de?`<s>${brl(p.de)}</s>`:''}<b>${brl(p.p)}</b></div><span class="pix">${brl(p.p*.95)} no Pix</span>${vr(p)}<button class="add" type="button">Adicionar à sacola</button></article>`).join(''):'<p class="empty">Nenhum produto encontrado.</p>';}
+$('loja').onclick=e=>{const a=e.target.closest('article');if(!a)return;const p=P[+a.dataset.id],s=sel[p.id];const v=e.target.closest('.vr button');
+ if(v){if(v.dataset.k==='v')s.v=+v.dataset.i;else s.t=v.dataset.i;draw();return;}
+ const add=e.target.closest('.add');if(!add)return;const needT=Array.isArray(p.v[0])?!!p.tm:true;if(needT&&!s.t){add.textContent='Escolha o tamanho';return;}
+ const label=[s.v!=null?p.v[s.v][0]:'',s.t?'Tam. '+s.t:''].filter(Boolean).join(' · ');const f=bag.find(x=>x.id===p.id&&x.l===label);f?f.q++:bag.push({id:p.id,l:label,k:s.v,q:1});
+ add.classList.add('ok');add.textContent='Adicionado ✓';setTimeout(()=>{add.classList.remove('ok');add.textContent='Adicionar à sacola'},1200);upd();};
+function sub(){return bag.reduce((s,b)=>s+P[b.id].p*b.q,0)}
+function upd(){$('cnt').textContent=bag.reduce((s,b)=>s+b.q,0);const s=sub(),d=$('pag').value==='Pix'?s*.05:0,fr=s>=250||!s?0:15;
+ $('ls').innerHTML=bag.length?bag.map((b,i)=>{const p=P[b.id];return `<div class="li"><span class="m">${img(p,b.k)}</span><div><b>${p.n}</b><br><small>${b.l||'Único'} · ${b.q}x ${brl(p.p)}</small></div><button type="button" data-i="${i}">Remover</button></div>`}).join(''):'<p class="empty">Sua sacola está vazia.</p>';
+ $('sub').textContent=brl(s);$('desc').textContent='− '+brl(d);$('fr').textContent=fr?brl(fr):'Grátis';$('tot').textContent=brl(s-d+fr);return {s,d,fr};}
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;bag.splice(+b.dataset.i,1);upd();};$('pag').onchange=upd;
+$('openBag').onclick=()=>{upd();$('dr').hidden=false;};$('closeBag').onclick=()=>$('dr').hidden=true;$('dr').onclick=e=>{if(e.target===$('dr'))$('dr').hidden=true;};
+$('sum').onsubmit=e=>{e.preventDefault();if(!bag.length){$('err').textContent='Adicione um produto à sacola.';return;}const nome=$('nome').value.trim();if(!nome){$('err').textContent='Digite seu nome.';return;}$('err').textContent='';const r=upd();
+ const msg='Olá, '+t.n+t.n2+'! Quero fazer este pedido:\n\n'+bag.map(b=>{const p=P[b.id];return '• '+b.q+'x '+p.n+(b.l?' — '+b.l:'')+' — '+brl(p.p*b.q)}).join('\n')+'\n\nDesconto Pix: − '+brl(r.d)+'\nEntrega: '+(r.fr?brl(r.fr):'Grátis')+'\nTotal: '+brl(r.s-r.d+r.fr)+'\n\nNome: '+nome+'\nPagamento: '+$('pag').value;
+ $('dr').hidden=true;LR.order('Pedido pronto!',msg);};
+draw();upd();
+}
+</script>
+</body>
+</html>

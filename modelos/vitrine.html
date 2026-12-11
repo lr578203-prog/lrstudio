@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vitrine digital · Modelo LR Studio</title>
+<meta name="claude:search" content="Modelos de vitrine digital da LR Studio para ótica, joalheria, loja de móveis, imobiliária e adega. O cliente filtra o catálogo, abre os detalhes e consulta disponibilidade direto no WhatsApp, sem carrinho.">
+<style>
+/* VOICE: loja elegante de produto de consulta, calma e confiável
+   IDEA: expositor iluminado, peças em cartões como numa vitrine de vidro
+   PICTURE: foto da loja ou peça ilustrada no topo, catálogo em cartões
+   COLOUR/TYPE: por tema; ótica em preto e dourado
+   LAYOUT: topo, destaque, filtros, vitrine, visita à loja */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb),system-ui,sans-serif;padding-bottom:90px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.lg{font:600 24px var(--fd)}.lg i{color:var(--acc)}
+header a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;padding:20px 0 36px}
+.top h1{font:400 clamp(38px,6vw,66px)/1.02 var(--fd);margin:0 0 14px;letter-spacing:-.02em}.top h1 i{color:var(--acc)}
+.top p{color:var(--mute);margin:0 0 18px;max-width:44ch}
+.vis{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(80% 80% at 50% 40%,var(--glow),var(--card) 70%);border:1px solid var(--line);display:grid;place-items:center}
+.vis img{width:100%;height:100%;object-fit:cover}.vis svg{width:62%;animation:fl 6s ease-in-out infinite}
+.vis.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--tint),transparent 60%);mix-blend-mode:multiply}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;background:var(--card)}
+.demo{font-size:12.5px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:none;border-top:1px solid var(--line)}
+.fl button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px var(--fb);cursor:pointer}.fl button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .4s,box-shadow .4s,border-color .4s}
+.c:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 24px 40px -24px rgba(0,0,0,.45)}
+.c .im{aspect-ratio:4/3;background:radial-gradient(70% 70% at 50% 45%,var(--glow),var(--soft));display:grid;place-items:center;overflow:hidden}.c .im img{width:100%;height:100%;object-fit:cover}.c .im svg{width:62%}
+.c .tx{padding:16px 18px 18px;display:grid;gap:4px}
+.c small{color:var(--acc);font-weight:700;font-size:12.5px}.c h3{margin:0;font:600 21px var(--fd)}.c .pr{color:var(--mute);font-size:14px}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sp span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.vt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:50px;background:var(--band);color:var(--bandt);border-radius:26px;padding:clamp(22px,4vw,44px);border:1px solid var(--line)}
+.vt h2{font:400 clamp(28px,4vw,42px)/1.1 var(--fd);margin:0 0 12px}.vt ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;opacity:.85}
+.vt .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center}.vt .im img{width:100%;height:100%;object-fit:cover}.vt .im svg{width:55%}
+@media(max-width:760px){.vt{grid-template-columns:1fr}}
+.md{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}.md[hidden]{display:none}
+.md article{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:24px;display:grid}
+.md .im{aspect-ratio:16/10;background:radial-gradient(70% 70% at 50% 45%,var(--glow),var(--soft));display:grid;place-items:center;overflow:hidden}.md .im img{width:100%;height:100%;object-fit:cover}.md .im svg{width:42%}
+.md .tx{padding:22px;display:grid;gap:10px}.md h3{margin:0;font:600 28px var(--fd)}.md p{margin:0;color:var(--mute)}
+.md .bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.md button{min-height:50px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--fb);cursor:pointer}.md .go{background:#25d366;border-color:#25d366;color:#04210f}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="lg" id="lg"></div><a href="#vitrine">Ver catálogo</a></div></header>
+<main class="w">
+  <section class="top"><div><h1 id="h1"></h1><p id="sub"></p><div class="tags" id="tags"></div><p class="demo">Empresa fictícia, criada para demonstração da LR Studio.</p></div><div class="vis" id="vis"></div></section>
+  <nav class="fl" id="fl" aria-label="Filtrar catálogo"></nav>
+  <section class="grid" id="vitrine"></section>
+  <section class="vt"><div><h2 id="vh"></h2><ul id="vl"></ul></div><div class="im" id="vi"></div></section>
+</main>
+<div class="md" id="md" hidden><article role="dialog" aria-modal="true" aria-labelledby="mT"><div class="im" id="mI"></div><div class="tx"><small id="mC" style="color:var(--acc);font-weight:700"></small><h3 id="mT"></h3><p id="mD"></p><div class="sp" id="mS"></div><b id="mP"></b><div class="bt"><button type="button" id="mX">Fechar</button><button type="button" class="go" id="mGo">Consultar no WhatsApp</button></div></div></article></div>
+<script>
+var T={
+ otica:{n:'Ótica',n2:' Lumina',seg:'Ótica',f:['Cormorant Garamond','Inter'],dark:1,c:{bg:'#0a0907',card:'#13110d',soft:'#1b1813',ink:'#f3ead8',mute:'#a99c86',acc:'#d4af6a',on:'#140f05',glow:'rgba(212,175,106,.22)',band:'#16130e',bandt:'#f3ead8',tint:'rgba(10,9,7,.6)'},
+  h1:'Enxergue bem. <i>Escolha com calma.</i>',sub:'Veja as armações disponíveis, separe suas favoritas e consulte preço e disponibilidade no WhatsApp antes de vir à loja.',tags:['Exame de vista no local','Lentes em até 7 dias','Parcelamos em 10x'],hero:'@vitrine.webp',
+  it:[['Aviador Clássico','Solar','Metal com lentes de proteção UV400. Unissex.','A partir de R$ 289,00','@aviador.webp'],['Clip-on Magnético','Grau','Armação de grau com lente solar que encaixa por ímã.','A partir de R$ 349,00','@clip.webp'],['Retangular Azul','Grau','Acetato leve e resistente, para uso diário.','A partir de R$ 259,00','@hb-azul.webp'],['Gatinho Translúcido','Grau','Formato gatinho com hastes finas.','A partir de R$ 319,00','@vogue.webp'],['Coleção da Vitrine','Lançamentos','Modelos novos que chegaram este mês.','Consulte','@expositor.webp'],['Linha Infantil','Lançamentos','Armações flexíveis e coloridas para crianças.','A partir de R$ 199,00','@vitrine.webp']],
+  vh:'Venha experimentar na loja',vl:['Segunda a sexta, 8h às 18h','Sábado, 8h às 12h','Ajuste de armação gratuito','Estacionamento em frente'],vi:'@expositor.webp'},
+ aurum:{n:'Aurum',n2:' Joias',seg:'Joalheria',f:['Playfair Display','Inter'],dark:1,c:{bg:'#120a0d',card:'#1c1116',soft:'#25161d',ink:'#f6ece4',mute:'#b39a9f',acc:'#d4af6a',on:'#140f05',glow:'rgba(212,175,106,.25)',band:'#4a1424',bandt:'#f6ece4'},
+  h1:'Joias para <i>momentos que ficam.</i>',sub:'Anéis, colares e brincos em ouro 18k e prata 925. Escolha a peça e fale com nossa consultora.',tags:['Ouro 18k','Certificado de garantia','Embalagem para presente'],hero:'ring',hc:['#d4af6a','#cfe8ff'],
+  it:[['Solitário Clássico','Anéis','Ouro 18k com zircônia lapidada.','A partir de R$ 1.290,00','ring',['#d4af6a','#cfe8ff']],['Aliança Lisa','Anéis','Par em ouro 18k, 4 mm.','A partir de R$ 2.490,00','ring',['#e6c178','#e6c178']],['Colar Gota Rubi','Colares','Corrente veneziana com pingente gota.','A partir de R$ 890,00','necklace',['#d4af6a','#b3203d']],['Colar Esmeralda','Colares','Prata 925 banhada a ouro.','A partir de R$ 590,00','necklace',['#d4af6a','#2e8b57']],['Brinco Turmalina','Brincos','Ouro 18k com pedra natural.','A partir de R$ 990,00','earring',['#d4af6a','#7cc3a8']],['Relógio Dourado','Relógios','Caixa de aço com banho de ouro.','A partir de R$ 1.590,00','watch',['#d4af6a','#2a1a1e']]],
+  vh:'Atendimento com hora marcada',vl:['Segunda a sábado, 9h às 19h','Gravação personalizada','Avaliação e limpeza de joias'],vi:'necklace'},
+ raiz:{n:'Casa',n2:' Raiz',seg:'Loja de móveis',f:['Fraunces','Inter'],c:{bg:'#f4efe6',card:'#fffaf2',soft:'#ece3d4',ink:'#2d2a22',mute:'#766e5f',acc:'#5f7348',on:'#fff',glow:'rgba(255,255,255,.8)',band:'#2d2a22',bandt:'#f4efe6'},
+  h1:'Móveis com alma <i>para a sua casa.</i>',sub:'Sofás, poltronas, mesas e iluminação feitos em madeira de reflorestamento. Peça sob medida e consulte prazos.',tags:['Sob medida','Entrega e montagem','Parcelamos em 12x'],hero:'sofa',hc:['#7a8a5a','#96a673'],
+  it:[['Sofá Retrátil 3 lugares','Sofás','Tecido linho, assento retrátil e reclinável.','A partir de R$ 3.290,00','sofa',['#7a8a5a','#96a673']],['Sofá Terracota','Sofás','2,10 m, pés em madeira maciça.','A partir de R$ 2.890,00','sofa',['#b5653f','#cf7d55']],['Poltrona Concha','Poltronas','Assento estofado e estrutura em freijó.','A partir de R$ 1.190,00','chair',['#c98a5a','#e2b48a']],['Mesa Redonda Oslo','Mesas','Tampo 1,20 m em carvalho.','A partir de R$ 1.890,00','table',['#c98a5a']],['Luminária Cúpula','Iluminação','Base em madeira, cúpula em linho.','A partir de R$ 390,00','lamp',['#e8d3a8']],['Cadeira Jantar Lina','Mesas','Kit com 2 unidades.','A partir de R$ 890,00','chair',['#8b5e3c','#a87b55']]],
+  vh:'Visite nosso showroom',vl:['Segunda a sábado, 9h às 18h','Projeto 3D grátis na compra','Entrega em toda a região'],vi:'lamp'},
+ horizonte:{n:'Horizonte',n2:' Imóveis',seg:'Imobiliária',f:['Libre Baskerville','Inter'],c:{bg:'#f5f6f8',card:'#ffffff',soft:'#e9edf3',ink:'#1f2a44',mute:'#5d6a80',acc:'#1f2a44',on:'#fff',glow:'rgba(212,175,106,.25)',band:'#1f2a44',bandt:'#f5f6f8'},
+  h1:'O imóvel certo <i>para a sua próxima fase.</i>',sub:'Casas, apartamentos e terrenos selecionados. Agende a visita direto pelo WhatsApp.',tags:['Financiamento','Avaliação gratuita','Documentação completa'],hero:'house',hc:['#f1e9da','#1f2a44','#d4af6a'],
+  it:[['Casa Jardim das Palmeiras','Casas','Casa térrea com área gourmet e piscina.','R$ 690.000','house',['#f1e9da','#1f2a44','#d4af6a'],['3 quartos','180 m²','2 vagas']],['Sobrado Bela Vista','Casas','Sobrado em condomínio fechado.','R$ 890.000','house',['#e9e2f1','#3a2a5c','#d4af6a'],['4 quartos','240 m²','3 vagas']],['Apartamento Centro','Apartamentos','Varanda gourmet, andar alto.','R$ 420.000','building',['#1f2a44','#2c3a5c','#d4af6a'],['2 quartos','78 m²','1 vaga']],['Studio Parque','Apartamentos','Mobiliado, perto do shopping.','R$ 290.000','building',['#2f4a3a','#3f5e4a','#f2d38a'],['1 quarto','42 m²','1 vaga']],['Terreno Alto Padrão','Terrenos','Condomínio com lazer completo.','R$ 260.000','land',['#7aa35a','#1f2a44','#f2b705'],['450 m²','Esquina']],['Chácara Recanto','Terrenos','Com casa, pomar e poço artesiano.','R$ 540.000','land',['#5f8a45','#1f2a44','#f2b705'],['5.000 m²','Casa sede']]],
+  vh:'Fale com um corretor',vl:['Atendimento de segunda a sábado','Simulação de financiamento','Visitas com hora marcada'],vi:'key'},
+ vinhedo:{n:'Adega',n2:' Vinhedo',seg:'Adega e vinhos',f:['Cormorant Garamond','Inter'],dark:1,c:{bg:'#140a0d',card:'#1e1014',soft:'#2a161b',ink:'#f6ebe0',mute:'#b9a39a',acc:'#c9a14a',on:'#140f05',glow:'rgba(160,30,60,.35)',band:'#3a0f1c',bandt:'#f6ebe0'},
+  h1:'Bons vinhos <i>para boas conversas.</i>',sub:'Rótulos selecionados do Brasil, Chile, Argentina e Europa. Consulte safra e disponibilidade.',tags:['Curadoria do sommelier','Entrega gelada','Kits para presente'],hero:'wine',hc:['#5a1428','#2a1a1e','#c9a14a'],
+  it:[['Malbec Reserva','Tintos','Argentina · notas de ameixa e baunilha.','R$ 119,90','wine',['#5a1428','#2a1a1e','#c9a14a']],['Cabernet Sauvignon','Tintos','Chile · encorpado e macio.','R$ 89,90','wine',['#3e0d1c','#1a0f12','#d4af6a']],['Sauvignon Blanc','Brancos','Nova Zelândia · fresco e cítrico.','R$ 139,90','wine',['#c9c26a','#2a2a1e','#c9a14a']],['Rosé Provence','Rosés','França · leve, ideal para o verão.','R$ 159,90','wine',['#e89a9a','#3a1a1e','#c9a14a']],['Espumante Brut','Espumantes','Serra Gaúcha · método tradicional.','R$ 99,90','wine',['#2f4a2f','#1a1a1a','#d4af6a']],['Taça de cristal','Acessórios','Kit com 2 taças.','R$ 129,90','glass',['#7a1230']]],
+  vh:'Degustação aos sábados',vl:['Sábado, 15h às 19h','Harmonização com queijos','Reserve pelo WhatsApp'],vi:'glass'}
+};
+var id=(location.hash.slice(1)||'otica').replace(/-?preview$/,'');var t=T[id]||T.otica;
+document.body.dataset.modelo='Vitrine · '+t.seg;
+var c=t.c,r=document.documentElement.style;[['bg',c.bg],['card',c.card],['soft',c.soft],['ink',c.ink],['mute',c.mute],['acc',c.acc],['onacc',c.on],['glow',c.glow],['band',c.band],['bandt',c.bandt],['tint',c.tint||'transparent'],['line',t.dark?'rgba(255,255,255,.1)':'rgba(0,0,0,.09)'],['fd',"'"+t.f[0]+"'"],['fb',"'"+t.f[1]+"'"]].forEach(function(p){r.setProperty('--'+p[0],p[1]);});
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+t.f.map(function(f){return f.replace(/ /g,'+')+':ital,wght@0,400;0,600;0,700;1,400';}).join('&family=')+'&display=swap';document.head.appendChild(lk);
+document.title=t.n+t.n2+' · Vitrine digital';
+</script>
+<script src="../config.js"></script>
+<script src="art.js"></script>
+<script src="demo.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s);
+const med=(m,col)=>m[0]==='@'?`<img src="../media/${m.slice(1)}" alt="" loading="lazy">`:ART(m,col);
+$('lg').innerHTML=t.n+'<i>'+t.n2+'</i>';$('h1').innerHTML=t.h1;$('sub').textContent=t.sub;$('tags').innerHTML=t.tags.map(x=>`<span>${x}</span>`).join('');
+$('vis').innerHTML=med(t.hero,t.hc);if(t.hero[0]==='@')$('vis').classList.add('ph');$('vh').textContent=t.vh;$('vl').innerHTML=t.vl.map(x=>`<li>${x}</li>`).join('');$('vi').innerHTML=med(t.vi,[c.acc,c.acc,c.acc]);
+const I=t.it.map((x,i)=>({i,n:x[0],c:x[1],d:x[2],p:x[3],m:x[4],col:x[5],sp:x[6]||[]}));const cats=['Todos'].concat([...new Set(I.map(x=>x.c))]);let cat='Todos',cur=null;
+$('fl').innerHTML=cats.map((x,i)=>`<button type="button" class="${i?'':'on'}">${x}</button>`).join('');
+$('fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;[...$('fl').children].forEach(x=>x.classList.toggle('on',x===b));draw();};
+function draw(){$('vitrine').innerHTML=I.filter(x=>cat==='Todos'||x.c===cat).map(x=>`<button class="c" type="button" data-i="${x.i}"><span class="im">${med(x.m,x.col)}</span><span class="tx"><small>${x.c}</small><h3>${x.n}</h3><span class="pr">${x.p}</span>${x.sp.length?`<span class="sp">${x.sp.map(s=>`<span>${s}</span>`).join('')}</span>`:''}</span></button>`).join('');}
+$('vitrine').onclick=e=>{const b=e.target.closest('.c');if(!b)return;cur=I[+b.dataset.i];$('mI').innerHTML=med(cur.m,cur.col);$('mC').textContent=cur.c;$('mT').textContent=cur.n;$('mD').textContent=cur.d;$('mS').innerHTML=cur.sp.map(s=>`<span>${s}</span>`).join('');$('mP').textContent=cur.p;$('md').hidden=false;$('mGo').focus();};
+$('mX').onclick=()=>$('md').hidden=true;$('md').onclick=e=>{if(e.target===$('md'))$('md').hidden=true;};
+$('mGo').onclick=()=>{$('md').hidden=true;LR.order('Consulta pronta!','Olá, '+t.n+t.n2+'! Vi "'+cur.n+'" ('+cur.c+') no site. Ainda está disponível? Pode me passar mais detalhes?');};
+draw();
+}
+</script>
+</body>
+</html>

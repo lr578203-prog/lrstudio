@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Site profissional · Modelo LR Studio</title>
+<meta name="claude:search" content="Modelos de site profissional pessoal da LR Studio para personal trainer, fotógrafo, corretor de imóveis, maquiadora e nutricionista. Apresenta o profissional, o método e os planos, e agenda pelo WhatsApp.">
+<style>
+/* VOICE: profissional autônomo confiante, frases curtas
+   IDEA: cartão de visita que virou palco: monograma grande com anel de progresso
+   PICTURE: monograma animado e ilustração da profissão
+   COLOUR/TYPE: por tema (5 temas)
+   LAYOUT: topo, apresentação, como funciona, serviços/planos, agenda */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb),system-ui,sans-serif;padding-bottom:90px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+.H{font-family:var(--fd),Georgia,serif;font-weight:var(--fw);line-height:.95;letter-spacing:-.01em}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px;gap:12px}
+header b{font:var(--fw) 21px var(--fd)}header b span{color:var(--acc)}
+.cta{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;padding:30px 0 60px}
+.hero h1{font-size:clamp(50px,9vw,118px);margin:0;text-transform:var(--tt)}.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mute);font-size:18px;max-width:44ch;margin:18px 0 24px}
+.demo{font-size:12.5px;color:var(--mute);margin-top:12px}
+.ring{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .b0{stroke:var(--line)}.ring .a{stroke:var(--acc);stroke-dasharray:600;stroke-dashoffset:600;animation:f1 2.4s cubic-bezier(.2,.8,.2,1) .3s forwards}
+@keyframes f1{to{stroke-dashoffset:110}}
+.ring .in{position:absolute;inset:14%;border-radius:50%;background:var(--card);display:grid;place-items:center;overflow:hidden}
+.ring .in svg{width:62%;animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.ring .mono{position:absolute;right:2%;bottom:6%;width:86px;height:86px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:var(--fw) 30px var(--fd)}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.ring{max-width:300px}}
+.sec{padding:60px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(36px,5.4vw,66px);margin:0 0 26px;text-transform:var(--tt)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.ab p{margin:0;color:var(--mute);font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.nums div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.nums b{display:block;font:var(--fw) 26px var(--fd);color:var(--acc)}.nums span{color:var(--mute);font-size:14px}
+@media(max-width:780px){.ab{grid-template-columns:1fr}}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.met div{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.met b{display:block;font:var(--fw) 46px/1 var(--fd);color:var(--acc)}.met h3{margin:10px 0 6px;font-size:18px}.met p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:780px){.met{grid-template-columns:1fr}}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pl article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:10px;align-content:start}
+.pl article.r{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pl h3{margin:0;font:var(--fw) 26px var(--fd)}.pl .v{font:var(--fw) 40px/1 var(--fd)}.pl .v small{font:600 14px var(--fb);color:var(--mute)}
+.pl ul{margin:0;padding:0 0 0 18px;color:var(--mute);display:grid;gap:4px}
+@media(max-width:860px){.pl{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px)}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+input,select{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px var(--fb)}
+form .full{grid-column:1/-1}@media(max-width:600px){form{grid-template-columns:1fr}}
+.err{color:#e5533d;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="w"><b id="lg"></b><a class="cta" href="#agenda" id="hc"></a></div></header>
+<main class="w">
+  <section class="hero"><div><h1 class="H" id="h1"></h1><p id="sub"></p><a class="cta" href="#agenda" id="c2"></a><p class="demo">Profissional fictício, criado para demonstração da LR Studio.</p></div>
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 220 220"><circle class="b0" cx="110" cy="110" r="100"/><circle class="a" cx="110" cy="110" r="100"/></svg><div class="in" id="art"></div><span class="mono" id="mono"></span></div></section>
+  <section class="sec"><h2 class="H" id="abH"></h2><div class="ab"><p id="abP"></p><div class="nums" id="nums"></div></div></section>
+  <section class="sec"><h2 class="H">Como funciona</h2><div class="met" id="met"></div></section>
+  <section class="sec"><h2 class="H" id="plH"></h2><div class="pl" id="pl"></div><p class="demo">Valores ilustrativos do modelo.</p></section>
+  <section class="sec" id="agenda"><h2 class="H" id="agH"></h2>
+    <form id="f" novalidate><label>Seu nome<input id="nome" autocomplete="name"></label><label id="l1"><span></span><select id="s1"></select></label><label id="l2"><span></span><select id="s2"></select></label><label>Melhor período<select id="per"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label><span class="err full" id="err"></span><button class="cta full" type="submit" style="min-height:54px">Agendar pelo WhatsApp</button></form></section>
+</main>
+<script>
+var T={
+ rafael:{n:'Rafael',n2:'.Moura',mono:'RM',prof:'Personal trainer',art:'dumbbell',f:['Big Shoulders Display','Inter',900,'uppercase'],dark:1,c:{bg:'#0c0d0c',card:'#151715',ink:'#f4f6f1',mute:'#a3aa9e',acc:'#c6f432',on:'#111'},
+  h1:'Treino que <span>cabe</span> na sua rotina.',sub:'Personal trainer com acompanhamento presencial e online. Plano montado para o seu objetivo, com ajustes toda semana.',cta:'Quero minha avaliação',
+  abH:'Sobre mim',abP:'Formado em Educação Física, trabalho com treino de força e condicionamento para quem tem pouco tempo e quer resultado com consistência.',nums:[['CREF','Registro ativo'],['Online','Para todo o Brasil'],['App','Treinos com vídeo']],
+  met:[['Avaliação','Conversa sobre rotina, histórico e objetivo.'],['Plano sob medida','Treinos no app, para academia ou casa.'],['Ajuste semanal','Acompanhamento pelo WhatsApp.']],
+  plH:'Planos',pl:[['Online','R$ 149','/mês',['Treino no app','Ajuste a cada 15 dias','Suporte no WhatsApp']],['Híbrido','R$ 299','/mês',['4 aulas presenciais','Treino no app','Ajuste semanal'],1],['Presencial','R$ 549','/mês',['12 aulas presenciais','Avaliação mensal','Prioridade de horário']]],
+  agH:'Agende sua avaliação',s1:['Objetivo',['Emagrecer','Ganhar massa','Condicionamento','Voltar a treinar']],s2:['Plano',['Online','Híbrido','Presencial']]},
+ lucas:{n:'Lucas Prado',n2:' Foto',mono:'LP',prof:'Fotógrafo',art:'camera',f:['Syne','Inter',800,'none'],c:{bg:'#f4f2ee',card:'#ffffff',ink:'#151515',mute:'#6a665f',acc:'#151515',on:'#fff'},
+  h1:'Fotos que contam a <span>sua</span> história.',sub:'Casamentos, ensaios e fotos para empresas. Edição cuidadosa e entrega em galeria online.',cta:'Consultar data',
+  abH:'O olhar por trás',abP:'Fotografo pessoas de verdade, com luz natural e direção leve. Cada ensaio começa com uma conversa para entender o que você quer guardar.',nums:[['Galeria','Online e privada'],['Edição','Tratamento autoral'],['Agenda','Datas limitadas']],
+  met:[['Conversa','Entendemos o estilo e o local.'],['Ensaio','Direção leve e natural.'],['Entrega','Galeria online em até 15 dias.']],
+  plH:'Pacotes',pl:[['Ensaio','R$ 490','',['1 hora','30 fotos editadas','1 locação']],['Ensaio completo','R$ 890','',['2 horas','80 fotos editadas','2 locações'],1],['Evento','R$ 1.900','',['Até 6 horas','Cobertura completa','Galeria online']]],
+  agH:'Consulte sua data',s1:['Tipo',['Ensaio','Casamento','Empresa','Evento']],s2:['Pacote',['Ensaio','Ensaio completo','Evento']]},
+ marina:{n:'Marina Costa',n2:' Imóveis',mono:'MC',prof:'Corretora de imóveis',art:'key',f:['Playfair Display','Inter',600,'none'],c:{bg:'#0f1626',card:'#162036',ink:'#f2efe8',mute:'#a6acbb',acc:'#d4af6a',on:'#140f05'},dark:1,
+  h1:'Seu próximo imóvel <span>começa aqui.</span>',sub:'Compra, venda e locação com atendimento próximo, do primeiro contato até a entrega das chaves.',cta:'Falar com a corretora',
+  abH:'Atendimento de perto',abP:'Corretora com CRECI ativo. Acompanho cada etapa: visita, proposta, financiamento e documentação, para você decidir com segurança.',nums:[['CRECI','Registro ativo'],['Financiamento','Simulação grátis'],['Visitas','Com hora marcada']],
+  met:[['Entendo sua busca','Região, orçamento e prioridades.'],['Seleção e visitas','Só imóveis que fazem sentido.'],['Fechamento seguro','Proposta e documentação.']],
+  plH:'Como posso ajudar',pl:[['Comprar','Grátis','para quem compra',['Busca personalizada','Agenda de visitas','Apoio no financiamento']],['Vender','6%','de comissão',['Avaliação do imóvel','Fotos e anúncio','Filtro de compradores'],1],['Alugar','1º aluguel','de taxa',['Análise do inquilino','Contrato','Vistoria']]],
+  agH:'Agende uma conversa',s1:['Quero',['Comprar','Vender','Alugar','Avaliar meu imóvel']],s2:['Tipo de imóvel',['Casa','Apartamento','Terreno','Comercial']]},
+ julia:{n:'Júlia Reis',n2:' Make',mono:'JR',prof:'Maquiadora',art:'brush',f:['Cormorant Garamond','Jost',600,'none'],c:{bg:'#fbf4f2',card:'#ffffff',ink:'#3a2228',mute:'#8b6e74',acc:'#b8536a',on:'#fff'},
+  h1:'Beleza que <span>dura a festa inteira.</span>',sub:'Maquiagem para noivas, formandas e eventos, no estúdio ou no local. Pele leve, acabamento impecável.',cta:'Reservar horário',
+  abH:'Sobre o meu trabalho',abP:'Maquiagem pensada para o seu rosto e para a luz do evento. Uso produtos profissionais e faço teste antes do grande dia.',nums:[['Teste','Para noivas'],['Atendimento','No estúdio ou no local'],['Produtos','Profissionais']],
+  met:[['Briefing','Conversamos sobre o evento e o estilo.'],['Teste','Ajustamos tudo antes do dia.'],['O dia','Pontualidade e acabamento.']],
+  plH:'Serviços',pl:[['Social','R$ 180','',['Maquiagem completa','Cílios inclusos','No estúdio']],['Noiva','R$ 690','',['Teste de maquiagem','Atendimento no local','Retoque para levar'],1],['Formanda','R$ 220','',['Maquiagem completa','Cílios inclusos','Fixação prolongada']]],
+  agH:'Reserve sua data',s1:['Serviço',['Social','Noiva','Formanda','Curso de automaquiagem']],s2:['Local',['No estúdio','No meu endereço']]},
+ ana:{n:'Ana Lima',n2:' Nutrição',mono:'AL',prof:'Nutricionista',art:'apple',f:['Fraunces','Inter',600,'none'],c:{bg:'#f3f5ef',card:'#ffffff',ink:'#213021',mute:'#667466',acc:'#4f7a4f',on:'#fff'},
+  h1:'Comer bem pode ser <span>simples.</span>',sub:'Consultas presenciais e online com plano alimentar prático, feito para a sua rotina e o seu paladar.',cta:'Agendar consulta',
+  abH:'Sobre o atendimento',abP:'Nutricionista com CRN ativo. Monto planos possíveis de seguir, com receitas fáceis e acompanhamento entre as consultas.',nums:[['CRN','Registro ativo'],['Online','Para todo o Brasil'],['Retorno','Em 30 dias']],
+  met:[['Consulta','Histórico, rotina e preferências.'],['Plano alimentar','Prático, com receitas e lista de compras.'],['Retorno','Ajustes conforme sua evolução.']],
+  plH:'Consultas',pl:[['Avulsa','R$ 220','',['Consulta completa','Plano alimentar','Lista de compras']],['Acompanhamento','R$ 520','/3 meses',['3 consultas','Suporte no WhatsApp','Ajustes do plano'],1],['Online','R$ 180','',['Consulta por vídeo','Plano em PDF','Retorno online']]],
+  agH:'Agende sua consulta',s1:['Objetivo',['Reeducação alimentar','Ganho de massa','Saúde e disposição','Gestação']],s2:['Formato',['Presencial','Online']]}
+};
+var id=(location.hash.slice(1)||'rafael').replace(/-?preview$/,'');var t=T[id]||T.rafael;
+document.body.dataset.modelo='Site pessoal · '+t.prof;
+var c=t.c,r=document.documentElement.style;[['bg',c.bg],['card',c.card],['ink',c.ink],['mute',c.mute],['acc',c.acc],['onacc',c.on],['line',t.dark?'rgba(255,255,255,.1)':'rgba(0,0,0,.09)'],['fd',"'"+t.f[0]+"'"],['fb',"'"+t.f[1]+"'"],['fw',t.f[2]],['tt',t.f[3]]].forEach(function(p){r.setProperty('--'+p[0],p[1]);});
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+t.f[0].replace(/ /g,'+')+':wght@'+t.f[2]+'&family='+t.f[1].replace(/ /g,'+')+':wght@400;600;700&display=swap';document.head.appendChild(lk);
+document.title=t.n+t.n2+' · '+t.prof;
+</script>
+<script src="../config.js"></script>
+<script src="art.js"></script>
+<script src="demo.js"></script>
+<script>
+{
+const $=s=>document.getElementById(s);
+$('lg').innerHTML=t.n+'<span>'+t.n2+'</span>';$('hc').textContent=t.cta;$('c2').textContent=t.cta;$('h1').innerHTML=t.h1;$('sub').textContent=t.sub;
+$('art').innerHTML=ART(t.art,[c.acc,c.ink,c.acc]);$('mono').textContent=t.mono;$('abH').textContent=t.abH;$('abP').textContent=t.abP;
+$('nums').innerHTML=t.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+$('met').innerHTML=t.met.map((m,i)=>`<div><b>0${i+1}</b><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('');
+$('plH').textContent=t.plH;$('pl').innerHTML=t.pl.map(p=>`<article class="${p[4]?'r':''}"><h3>${p[0]}</h3><div class="v">${p[1]} <small>${p[2]}</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('agH').textContent=t.agH;[['l1','s1'],['l2','s2']].forEach(k=>{const d=t[k[1]];$(k[0]).querySelector('span').textContent=d[0];$(k[1]).innerHTML=d[1].map(o=>`<option>${o}</option>`).join('');});
+$('f').onsubmit=e=>{e.preventDefault();const n=$('nome').value.trim();if(!n){$('err').textContent='Digite seu nome.';return;}$('err').textContent='';
+ LR.order('Agendamento pronto!','Olá, '+t.n+'! Vi seu site e quero agendar.\n\nNome: '+n+'\n'+t.s1[0]+': '+$('s1').value+'\n'+t.s2[0]+': '+$('s2').value+'\nPeríodo: '+$('per').value);};
+}
+</script>
+</body>
+</html>
