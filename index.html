@@ -150,6 +150,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div></section>
 
 <style>
+.quiz{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}@media(max-width:920px){.quiz{grid-template-columns:1fr}}
+.qbox{background:var(--card);border:1px solid var(--lg);border-radius:28px;padding:clamp(22px,3.4vw,38px);min-height:420px;display:grid;align-content:start;gap:18px}
+.qbar{height:4px;border-radius:9px;background:var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.qbox h3{font:800 clamp(23px,2.5vw,31px)/1.12 Syne,sans-serif;letter-spacing:-.02em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opts button{min-height:56px;text-align:left;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;transition:border-color .25s,background .25s}
+.opts button:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
+.qnav{display:flex;justify-content:space-between;gap:10px}.back{background:none;border:0;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.res b.t{display:block;font:800 clamp(30px,3.6vw,46px)/1.02 Syne,sans-serif;color:var(--hi);margin:6px 0 12px;letter-spacing:-.03em}
+.res p{color:var(--mute)}.res ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.res li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:9px}
+.res .acts{margin-top:22px}
+</style>
+<section class="sec alt" id="diagnostico"><div class="w quiz">
+  <div><span class="k" data-rv>Diagnóstico gratuito · 1 minuto</span><h2 class="D h2" data-split>Descubra a solução digital <i>ideal para sua empresa.</i></h2><p class="sub" data-rv>Responda algumas perguntas e veja o que faz mais sentido para o momento do seu negócio. Sem cadastro: o resultado aparece na hora.</p></div>
+  <div class="qbox" id="quiz" aria-live="polite"></div>
+</div></section>
+
+<style>
 .flt{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(34px,5vw,50px) 0 26px}
 .flt button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:800 14px Manrope,sans-serif;cursor:pointer}
 .flt button b{font-weight:700;color:var(--dim);margin-left:6px}
@@ -197,23 +215,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div></section>
 
-<style>
-.quiz{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}@media(max-width:920px){.quiz{grid-template-columns:1fr}}
-.qbox{background:var(--card);border:1px solid var(--lg);border-radius:28px;padding:clamp(22px,3.4vw,38px);min-height:420px;display:grid;align-content:start;gap:18px}
-.qbar{height:4px;border-radius:9px;background:var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold);transition:width .5s}
-.qbox h3{font:800 clamp(23px,2.5vw,31px)/1.12 Syne,sans-serif;letter-spacing:-.02em}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.opts{grid-template-columns:1fr}}
-.opts button{min-height:56px;text-align:left;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer;transition:border-color .25s,background .25s}
-.opts button:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
-.qnav{display:flex;justify-content:space-between;gap:10px}.back{background:none;border:0;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0}
-.res b.t{display:block;font:800 clamp(30px,3.6vw,46px)/1.02 Syne,sans-serif;color:var(--hi);margin:6px 0 12px;letter-spacing:-.03em}
-.res p{color:var(--mute)}.res ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}.res li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:9px}
-.res .acts{margin-top:22px}
-</style>
-<section class="sec alt" id="diagnostico"><div class="w quiz">
-  <div><span class="k" data-rv>Diagnóstico gratuito · 1 minuto</span><h2 class="D h2" data-split>Descubra a solução digital <i>ideal para sua empresa.</i></h2><p class="sub" data-rv>Responda algumas perguntas e veja o que faz mais sentido para o momento do seu negócio. Sem cadastro: o resultado aparece na hora.</p></div>
-  <div class="qbox" id="quiz" aria-live="polite"></div>
-</div></section>
+
 
 <style>
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,60px)}@media(max-width:760px){.vs{grid-template-columns:1fr}}
@@ -331,7 +333,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <p class="sub" data-rv>Cada negócio tem um tamanho e um momento. Por isso montamos a proposta junto com você, com o que realmente faz sentido para a sua empresa. A primeira conversa é sem compromisso.</p>
   <div class="plans" data-grp>
     <article class="plan" data-it><h3>Essencial</h3><p class="ld">Para empresas que precisam começar sua presença digital profissional.</p><p class="iv">Investimento personalizado</p><ul><li>Site responsivo</li><li>Apresentação institucional</li><li>Contato via WhatsApp</li><li>Informações comerciais</li><li>Estrutura objetiva</li></ul><a class="btn bl" data-wa="Olá, Leonardo! Quero solicitar um orçamento do plano Essencial." href="#contato">Solicitar orçamento</a></article>
-    <article class="plan rec" data-it><span class="rt">Mais escolhido</span><h3>Profissional</h3><p class="ld">Para empresas que querem uma presença digital completa e estratégica.</p><p class="iv">Investimento personalizado</p><ul><li>Design personalizado</li><li>Estrutura comercial otimizada</li><li>Produtos, cardápio ou serviços</li><li>Pedido ou agendamento no WhatsApp</li><li>Domínio próprio e SEO inicial</li><li>Experiência interativa</li></ul><a class="btn bg" data-wa="Olá, Leonardo! Quero descobrir o investimento do plano Profissional para o meu negócio." href="#contato">Descobrir meu investimento</a></article>
+    <article class="plan rec" data-it><span class="rt">Recomendado para empresas</span><h3>Profissional</h3><p class="ld">Para empresas que querem uma presença digital completa e estratégica.</p><p class="iv">Investimento personalizado</p><ul><li>Design personalizado</li><li>Estrutura comercial otimizada</li><li>Produtos, cardápio ou serviços</li><li>Pedido ou agendamento no WhatsApp</li><li>Domínio próprio e SEO inicial</li><li>Experiência interativa</li></ul><a class="btn bg" data-wa="Olá, Leonardo! Quero descobrir o investimento do plano Profissional para o meu negócio." href="#contato">Descobrir meu investimento</a></article>
     <article class="plan" data-it><h3>Premium</h3><p class="ld">Para quem quer posicionamento diferenciado e experiência de alto nível.</p><p class="iv">Investimento personalizado</p><ul><li>Design exclusivo</li><li>Animações cinematográficas</li><li>Experiência visual avançada (3D, vídeo)</li><li>Recursos personalizados</li><li>Vídeo comercial com IA, se incluído</li><li>Estratégia de conversão</li></ul><a class="btn bl" data-wa="Olá, Leonardo! Quero uma proposta exclusiva do plano Premium." href="#contato">Solicitar proposta exclusiva</a></article>
   </div>
   <div class="pk">
@@ -356,6 +358,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <details data-it><summary>Como o pedido chega para mim?</summary><p>O cliente escolhe os itens, preenche nome e forma de entrega e toca em finalizar. A mensagem chega pronta no seu WhatsApp, com itens, total e pagamento.</p></details>
     <details data-it><summary>Pago comissão por pedido?</summary><p>Não. Diferente dos aplicativos de entrega, não existe comissão por venda.</p></details>
     <details data-it><summary>Qual a diferença entre loja e vitrine?</summary><p>Na loja o cliente monta a sacola e finaliza a compra. Na vitrine ele vê os produtos e consulta com você antes, ideal para óticas, móveis, imóveis e produtos sob encomenda.</p></details>
+    <details data-it><summary>Loja com pedido no WhatsApp é o mesmo que e-commerce?</summary><p>Não. Na loja com pedido no WhatsApp o cliente monta a sacola e o pagamento é combinado com você (Pix, link ou na entrega). Um e-commerce com pagamento automático no site, frete calculado e estoque integrado é outro tipo de projeto, feito sob proposta.</p></details>
     <details data-it><summary>Os modelos são de clientes reais?</summary><p>Não. São demonstrações com empresas fictícias, feitas para você ver como a solução funcionaria no seu negócio. O seu site é criado com a sua marca, seus produtos e seus preços.</p></details>
     <details data-it><summary>Preciso gravar algum vídeo?</summary><p>Não. Você envia fotos e informações, e nós criamos o vídeo com apresentadores e narração feitos com IA.</p></details>
     <details data-it><summary>Vocês atendem minha cidade?</summary><p>Sim. O atendimento é 100% online, para todo o Brasil.</p></details>
@@ -503,12 +506,15 @@ const REC={cardapio:['Cardápio digital com pedido no WhatsApp','Seus clientes v
  social:['Redes sociais com vídeos e artes','Conteúdo constante com vídeos comerciais com IA e artes, para sua marca aparecer todos os dias.',['Presença constante no feed','Vídeos sem precisar gravar','Mais procura no WhatsApp'],null],
  videos:['Vídeos comerciais com IA','Comerciais com apresentador criado por IA, narração natural e legendas, prontos para Reels e anúncios.',['Sem filmagem cara','Entrega rápida','Pronto para anúncios'],null]};
 let A=[];
-function pick(){const [neg,obj,,int]=A;if(int===1)return 'loja';if(int===2)return 'cardapio';if(int===3)return 'vitrine';if(int===4)return 'social';if(int===5)return 'videos';
+function pick(){const [neg,obj,,int]=A;if(int===1)return 'loja';if(int===2)return 'cardapio';if(int===3)return 'vitrine';if(int===4)return 'social';if(int===5)return 'videos';if(int===0)return neg===5||neg===3?'pessoal':'empresa';
  if(neg===0)return 'cardapio';if(neg===2||(neg===1&&(obj===1||obj===2)))return 'loja';if(neg===1)return 'vitrine';if(neg===5)return 'pessoal';if(neg===3&&obj===3)return 'empresa';if(neg===3)return 'pessoal';return 'empresa';}
-function quiz(){const box=$('quiz');if(A.length<Q.length){const i=A.length,s=Q[i];box.innerHTML=`<div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><span class="k" style="margin:0">Etapa ${i+1} de ${Q.length}${s.opt?' · opcional':''}</span><h3>${s.q}</h3><div class="opts">${s.o.map((o,j)=>`<button type="button" data-i="${j}">${o}</button>`).join('')}</div><div class="qnav">${i?'<button class="back" type="button" data-b>← Voltar</button>':'<span></span>'}${s.opt?'<button class="back" type="button" data-s>Pular esta pergunta →</button>':''}</div>`;return;}
- const key=pick(),r=REC[key],ans=A.map((a,i)=>a<0?'(pulou)':Q[i].o[a]),mod=r[3]?M.find(m=>m.id===r[3]):null;
- box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="res"><span class="k" style="margin:0">Recomendado para o seu perfil</span><b class="t">${r[0]}</b><p>Pelo perfil (${ans[0].toLowerCase()}, objetivo: ${ans[1].toLowerCase()}), recomendamos: ${r[1]}</p><ul>${r[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><a class="btn bg" id="qwa"><svg><use href="#wa"/></svg>Receber minha proposta personalizada</a>${mod?`<a class="btn bl" href="${mod.url}">Ver modelo relacionado</a>`:''}</div></div><button class="back" type="button" data-r>Refazer o diagnóstico</button>`;
- const a=$('qwa');a.href=wa(`Olá, Leonardo! Fiz o diagnóstico no site da LR Studio.\n\n${Q.map((q,i)=>q.k+': '+ans[i]).join('\n')}\n\nRecomendação: ${r[0]}\n\nQuero receber minha proposta personalizada.`);a.target='_blank';a.rel='noopener';a.onclick=()=>track('whatsapp_click',{origem:'diagnostico'});track('quiz_complete',{recomendacao:key});}
+function nivel(){const [,obj,pres,,inv]=A;if(inv===3)return ['Premium','Design exclusivo, animações cinematográficas e recursos personalizados.'];if(inv===1)return ['Essencial','Estrutura objetiva para começar rápido, com tudo o que é essencial.'];if(inv===2||pres===2||pres===3||obj===3)return ['Profissional','Design personalizado, estrutura comercial completa e domínio próprio.'];return ['Profissional','Equilíbrio entre investimento e resultado; ajustamos o escopo na conversa.'];}
+const PRES=['Hoje sua empresa ainda não tem um endereço próprio na internet, então quem procura por você depende de indicação ou das redes sociais.','Hoje sua empresa depende só das redes sociais, onde o cliente precisa perguntar preço por preço e a informação se perde no feed.','Seu site atual está desatualizado, o que pode passar menos confiança do que o seu negócio merece.','Você já tem site, mas pode transformar a visita em pedido ou contato com uma estrutura mais comercial.','Você está começando, e começar com uma presença profissional evita retrabalho depois.'];
+const PRZ=['Como você quer começar o quanto antes, o próximo passo é uma conversa rápida no WhatsApp para definirmos o escopo hoje.','Para começar nos próximos 15 dias, já podemos montar a proposta e a prévia nesta semana.','Para os próximos 30 dias, dá tempo de planejar com calma e começar com tudo organizado.','Enquanto você planeja, podemos conversar sem compromisso e te mostrar exemplos parecidos com o seu negócio.'];
+function quiz(){const box=$('quiz'),dir='<a class="back" style="color:var(--hi)" id="qdir" target="_blank" rel="noopener">Prefiro falar direto no WhatsApp →</a>';if(A.length<Q.length){const i=A.length,s=Q[i];box.innerHTML=`<div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><span class="k" style="margin:0">Etapa ${i+1} de ${Q.length}${s.opt?' · opcional':''}</span><h3>${s.q}</h3><div class="opts">${s.o.map((o,j)=>`<button type="button" data-i="${j}">${o}</button>`).join('')}</div><div class="qnav">${i?'<button class="back" type="button" data-b>← Voltar</button>':dir}${s.opt?'<button class="back" type="button" data-s>Pular esta pergunta →</button>':''}</div>`;const d=$('qdir');if(d)d.href=wa('Olá, Leonardo! Vi o site da LR Studio e prefiro conversar direto sobre o meu negócio.');return;}
+ const key=pick(),r=REC[key],nv=nivel(),ans=A.map((a,i)=>a<0?'(pulou)':Q[i].o[a]),mod=r[3]?M.find(m=>m.id===r[3]):null,pres=A[2]>=0?PRES[A[2]]:'',prz=A[5]>=0?PRZ[A[5]]:PRZ[3];
+ box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="res"><span class="k" style="margin:0">Diagnóstico</span><p>${pres}</p><span class="k" style="margin:14px 0 0">Solução recomendada</span><b class="t">${r[0]}</b><p>Para ${ans[0].toLowerCase()} com o objetivo de ${ans[1].toLowerCase()}: ${r[1]}</p><p style="margin-top:10px"><strong style="color:var(--ink)">Nível sugerido: ${nv[0]}.</strong> ${nv[1]}</p><span class="k" style="margin:14px 0 0">Recursos prioritários</span><ul style="margin-top:6px">${r[2].map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:14px"><strong style="color:var(--ink)">Próximo passo:</strong> ${prz}</p><div class="acts"><a class="btn bg" id="qwa"><svg><use href="#wa"/></svg>Receber minha proposta personalizada</a>${mod?`<a class="btn bl" href="${mod.url}">Ver modelo relacionado</a>`:''}</div></div><button class="back" type="button" data-r>Refazer o diagnóstico</button>`;
+ const a=$('qwa');a.href=wa(`Olá, Leonardo! Fiz o diagnóstico no site da LR Studio.\n\n${Q.map((q,i)=>q.k+': '+ans[i]).join('\n')}\n\nRecomendação: ${r[0]}\nNível sugerido: ${nv[0]}\n\nQuero receber minha proposta personalizada.`);a.target='_blank';a.rel='noopener';a.onclick=()=>track('whatsapp_click',{origem:'diagnostico'});track('quiz_complete',{recomendacao:key,nivel:nv[0]});}
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-b'))A.pop();else if(b.hasAttribute('data-r'))A=[];else if(b.hasAttribute('data-s'))A.push(-1);else if(b.dataset.i!=null){if(!A.length)track('quiz_start');A.push(+b.dataset.i);}quiz();});
 quiz();
 
